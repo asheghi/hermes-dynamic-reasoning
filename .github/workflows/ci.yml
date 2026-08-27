@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: pip install pytest
+
+      - name: Run unit tests
+        run: pytest tests/test_plugin.py -v
+
+      - name: Checkout hermes-agent for integration tests
+        uses: actions/checkout@v4
+        with:
+          repository: NousResearch/hermes-agent
+          path: hermes-agent
+        continue-on-error: true
+
+      - name: Run integration tests
+        env:
+          HERMES_AGENT_REPO: ${{ github.workspace }}/hermes-agent
+        run: pytest tests/test_integration.py -v
+        continue-on-error: true

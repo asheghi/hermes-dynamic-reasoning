@@ -1,0 +1,11 @@
+name: dynamic-reasoning
+version: 1.0.0
+description: "Let the agent adapt its own reasoning effort: escalate thinking for hard problems (set_reasoning high/medium), return to cheap/fast (low/none) when done. Works on stock Hermes via OpenAI-compatible servers (llama.cpp, vLLM, llama-swap, LM Studio)."
+author: "Bahman Asheghi"
+kind: standalone
+provides_tools:
+  - set_reasoning
+  - get_reasoning
+  - restore_reasoning
+provides_hooks:
+  - on_session_end
